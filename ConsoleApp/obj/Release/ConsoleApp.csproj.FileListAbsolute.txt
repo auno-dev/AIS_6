@@ -1,0 +1,2 @@
+D:\Files\Just Files\Работы по вузу\Архитектура\AIS_6\ConsoleApp\obj\Release\ConsoleApp.csproj.AssemblyReference.cache
+D:\Files\Just Files\Работы по вузу\Архитектура\AIS_6\ConsoleApp\obj\Release\ConsoleApp.csproj.CoreCompileInputs.cache

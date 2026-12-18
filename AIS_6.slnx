@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ConsoleApp/ConsoleApp.csproj" Id="e6831eeb-9147-4d16-9e53-f12f7a95bcfe" />
+  <Project Path="Model/Model.csproj" Id="db6c006c-596a-41b7-a248-6c990e341fee" />
+</Solution>
