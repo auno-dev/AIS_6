@@ -9,6 +9,15 @@ namespace Model.Employees
     public abstract class Employee
     {
         /// <summary>
+        /// Возвращает исходный объект сотрудника для доступа к возможностям его должности.
+        /// </summary>
+        /// <returns>Сам сотрудник, если у него нет декораторов.</returns>
+        public virtual Employee GetOriginal()
+        {
+            return this;
+        }
+
+        /// <summary>
         /// Получает или изменяет ФИО сотрудника.
         /// </summary>
         public abstract string Name { get; set; }
@@ -37,15 +46,6 @@ namespace Model.Employees
         /// </summary>
         /// <returns>Название должности со всеми дополнительными сведениями.</returns>
         public abstract string GetInfo();
-
-        /// <summary>
-        /// Возвращает исходный объект сотрудника для доступа к возможностям его должности.
-        /// </summary>
-        /// <returns>Сам сотрудник, если у него нет декораторов.</returns>
-        public virtual Employee GetOriginalEmployee()
-        {
-            return this;
-        }
 
         /// <summary>
         /// Проверяет допустимость месячного оклада.

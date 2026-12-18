@@ -16,6 +16,15 @@ namespace Model.Decorators
         public Employee Employee { get; }
 
         /// <summary>
+        /// Проходит через все вложенные декораторы до исходного сотрудника.
+        /// </summary>
+        /// <returns>Ссылка на первоначальный экземпляр класса должности.</returns>
+        public override Employee GetOriginal()
+        {
+            return Employee.GetOriginal();
+        }
+
+        /// <summary>
         /// Получает или изменяет ФИО вложенного сотрудника.
         /// </summary>
         public override string Name
@@ -93,15 +102,6 @@ namespace Model.Decorators
         public override string GetInfo()
         {
             return Employee.GetInfo();
-        }
-
-        /// <summary>
-        /// Проходит через все вложенные декораторы до исходного сотрудника.
-        /// </summary>
-        /// <returns>Ссылка на первоначальный экземпляр класса должности.</returns>
-        public override Employee GetOriginalEmployee()
-        {
-            return Employee.GetOriginalEmployee();
         }
 
         /// <summary>
