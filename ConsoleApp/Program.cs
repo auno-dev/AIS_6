@@ -16,7 +16,9 @@ namespace ConsoleApp
         {
             while (_isRunning)
             {
-                Console.WriteLine("\nВыберите действие:\n" +
+                ClearScreen();
+
+                Console.WriteLine("Выберите действие:\n" +
                     "1. Добавить сотрудника\n" +
                     "2. Заставить сотрудника поумнеть\n" +
                     "3. Заставить сотрудника выучить английский\n" +
@@ -29,18 +31,23 @@ namespace ConsoleApp
                 switch (choice)
                 {
                     case "1":
+                        ClearScreen();
                         AddEmployee();
                         break;
                     case "2":
+                        ClearScreen();
                         AddAcademicDegree();
                         break;
                     case "3":
+                        ClearScreen();
                         AddEnglishCertificate();
                         break;
                     case "4":
+                        ClearScreen();
                         PrintEmployees();
                         break;
                     case "5":
+                        ClearScreen();
                         ChangeBank();
                         break;
                     case "6":
@@ -50,7 +57,19 @@ namespace ConsoleApp
                         Console.WriteLine("Неизвестный пункт меню.");
                         break;
                 }
+
+                if (_isRunning)
+                {
+                    Console.WriteLine("\nНажмите любую клавишу для продолжения...");
+                    Console.ReadKey(true);
+                }
             }
+        }
+
+        private static void ClearScreen()
+        {
+            Console.Clear();
+            Console.SetCursorPosition(0, 0);
         }
 
         private static void AddEmployee()
@@ -64,6 +83,7 @@ namespace ConsoleApp
                 return;
             }
 
+            ClearScreen();
             Console.Write("Введите месячную зарплату: ");
 
             if (!int.TryParse(Console.ReadLine(), out int salary) ||
@@ -73,6 +93,7 @@ namespace ConsoleApp
                 return;
             }
 
+            ClearScreen();
             Console.WriteLine("Выберите должность:\n" +
                 "1. Инженер\n" +
                 "2. Научный сотрудник\n" +
@@ -80,6 +101,7 @@ namespace ConsoleApp
 
             string position = Console.ReadLine();
 
+            ClearScreen();
             IBankService bank = SelectBank();
 
             if (bank == null)
@@ -92,15 +114,12 @@ namespace ConsoleApp
                 case "1":
                     employee = new Engineer(name, salary, bank);
                     break;
-
                 case "2":
                     employee = new Scientist(name, salary, bank);
                     break;
-
                 case "3":
                     employee = new Manager(name, salary, bank);
                     break;
-
                 default:
                     Console.WriteLine("Неизвестная должность.");
                     return;
@@ -108,6 +127,7 @@ namespace ConsoleApp
 
             employees.Add(employee);
 
+            ClearScreen();
             Console.WriteLine("Сотрудник успешно добавлен.");
         }
 
@@ -129,6 +149,7 @@ namespace ConsoleApp
             if (!int.TryParse(Console.ReadLine(), out int index) ||
                 index < 1 || index > employees.Count)
             {
+                ClearScreen();
                 Console.WriteLine("Некорректный номер сотрудника.");
                 return -1;
             }
@@ -143,9 +164,11 @@ namespace ConsoleApp
             if (index == -1)
                 return;
 
+            ClearScreen();
             Console.Write("Введите область наук: ");
             string scienceArea = Console.ReadLine();
 
+            ClearScreen();
             Console.Write("Введите тему диссертации: ");
             string dissertationTitle = Console.ReadLine();
 
@@ -156,6 +179,7 @@ namespace ConsoleApp
                 return;
             }
 
+            ClearScreen();
             Console.Write("Введите год защиты: ");
 
             if (!int.TryParse(Console.ReadLine(), out int year) ||
@@ -171,6 +195,7 @@ namespace ConsoleApp
                 dissertationTitle,
                 year);
 
+            ClearScreen();
             Console.WriteLine("Учёная степень успешно добавлена.");
         }
 
@@ -181,6 +206,7 @@ namespace ConsoleApp
             if (index == -1)
                 return;
 
+            ClearScreen();
             Console.Write("Введите название сертификата: ");
             string examinationTitle = Console.ReadLine();
 
@@ -190,6 +216,7 @@ namespace ConsoleApp
                 return;
             }
 
+            ClearScreen();
             Console.Write("Введите год получения сертификата: ");
 
             if (!int.TryParse(Console.ReadLine(), out int yearOfCertificate) ||
@@ -205,6 +232,7 @@ namespace ConsoleApp
                 examinationTitle,
                 yearOfCertificate);
 
+            ClearScreen();
             Console.WriteLine("Сертификат успешно добавлен.");
         }
 
@@ -237,6 +265,7 @@ namespace ConsoleApp
             if (index == -1)
                 return;
 
+            ClearScreen();
             Console.WriteLine(
                 $"Текущий банк: {employees[index].BankService.Name}");
 
@@ -247,19 +276,22 @@ namespace ConsoleApp
 
             employees[index].BankService = bank;
 
+            ClearScreen();
             Console.WriteLine(
                 $"Банковский сервис изменён на {bank.Name}.");
         }
 
         public static void PrintEmployees()
         {
+            ClearScreen();
+
             if (employees.Count == 0)
             {
                 Console.WriteLine("Список сотрудников пуст.");
                 return;
             }
 
-            Console.WriteLine("\nСписок сотрудников:");
+            Console.WriteLine("Список сотрудников:\n");
 
             foreach (var emp in employees)
             {
@@ -268,7 +300,8 @@ namespace ConsoleApp
                 Console.WriteLine(emp.GetInfo());
                 Console.WriteLine($"Зарплата: {emp.BaseSalary} руб.");
                 Console.WriteLine($"Банк: {emp.BankService.Name}");
-                Console.WriteLine($"Зарплата за вычетом комиссии: {emp.BankService.CalculateSalary(emp.BaseSalary):F2} руб.");
+                Console.WriteLine(
+                    $"Зарплата за вычетом комиссии: {emp.BankService.CalculateSalary(emp.BaseSalary):F2} руб.");
             }
             Console.WriteLine("------------------------------");
         }

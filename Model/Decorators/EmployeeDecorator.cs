@@ -86,10 +86,6 @@ namespace Model.Decorators
 
             while (current is EmployeeDecorator decorator)
             {
-                if (decorator.GetType() == this.GetType())
-                {
-                    throw new InvalidOperationException("У сотрудника уже есть такая характеристика.");
-                }
                 current = decorator.Employee;
             }
             Employee = employee;
